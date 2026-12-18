@@ -10,8 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#030914;--glass:rgba(7,22,40,.76);--line:rgba(53,200,255,.25);--amber:#38aaff;--gold:#b9eaff;--cyan:#35c8ff;--text:#e8f7ff;--dim:#7895ad;--red:#ff6278;--green:#4be6b0}
 *{box-sizing:border-box;margin:0}
@@ -915,6 +916,7 @@ if(data.settings.engine==="neural")loadNeural().catch(()=>{});
 let dip=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("#sinst").style.display=""});
 $("#sinst").onclick=()=>{if(dip){dip.prompt();dip=null;$("#sinst").style.display="none"}};
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
